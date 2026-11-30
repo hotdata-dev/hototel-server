@@ -1,5 +1,5 @@
 # hototel server: ingest + admin dashboard, all state in hotdata.
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 # The base tag lags Debian security updates, so upgrade in place rather than
 # ship whatever it last froze. urllib3 is floored because `pip install
