@@ -40,6 +40,11 @@ jobs:
           esac
           echo "IMAGE_TAG=$tag" >> "$GITHUB_ENV"
 
+      # Match the Dockerfile's base so the suites cover the shipped interpreter.
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
+        with:
+          python-version: "3.14"
+
       # Every suite is stdlib-only and needs no hotdata account, so they run
       # before the image is even built.
       - name: Tests
